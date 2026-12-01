@@ -48,8 +48,8 @@ sequenceDiagram
     K->>M: contexto.saltarA(...)
     M-->>C: actualizar(SALTO_DE_OCA)
     C->>V: mostrarSaltoDeOca(...)
-    M-->>C: actualizar(CAMBIO_DE_TURNO)
-    C->>V: mostrarCambioDeTurno(jugador)
+    K->>M: contexto.permitirNuevaTirada()
+    Note over M: tiradaExtra = true, no se pasa el turno y el mismo jugador vuelve a tirar
 ```
 
 
@@ -57,7 +57,7 @@ sequenceDiagram
 
 | Regla | Dónde está |
 |---|---|
-| De 2 a 6 jugadores, nombres y colores únicos| `JuegoOca.validarDatosDelJugador` y `validarCantidadDeJugadores` |
+| De 2 a 6 jugadores, nombres y colores únicos| `JuegoOca.validarDatosDelJugador` , `validarCantidadDeJugadores` y `validarQueHayaLugar` |
 | Dado de 1 a 6 | `Dado.lanzar` |
 | Turnos, orden y omisión de turnos | `JuegoOca.pasarAlSiguienteJugador` y `omitirTurnoSiCorresponde` |
 | Rebote en la 63 | `JuegoOca.avanzar` y `rebotar` |
