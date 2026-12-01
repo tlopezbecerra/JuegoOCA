@@ -94,4 +94,15 @@ No hay ningún `if` ni `switch` sobre el tipo de casilla en `JuegoOca`. El únic
 6. **`PENALIZACION` y `ATRAPADO` se notifican en dos momentos** (al asignarse y cada vez que se omite el turno). La vista muestra el estado actual (por ejemplo, turnos perdidos pendientes), por eso el mensaje sirve en ambos casos.
 7. **Colores únicos:** son 6, por lo que la partida admite de 2 a 6 jugadores.
 
+## 7. Diagramas de clases
+
+### Diagrama general
+![Diagrama de Clases](DiagramaClases.png)
+
+### Arquitectura MVC y Observer
+![Diagrama MVC](DiagramaMVC.png)
+
+### Diagrama del Modelo
+![Diagrama del Modelo](DiagramaModelo.png)
+
 
