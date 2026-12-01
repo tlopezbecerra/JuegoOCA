@@ -1,8 +1,20 @@
 # Juego de la Oca — POO (UNLu)
 
-En la consola: se cargan jugadores (nombre y número de color), un ENTER vacío en el nombre inicia la partida y después cada turno se juega con ENTER.
+En la consola se cargan de 2 a 6 jugadores (nombre y número de color), un `ENTER` vacío en el nombre inicia la partida y cada turno se juega presionando `ENTER`
 
-## 1. Mapa de paquetes
+## 1. Reglas del juego
+
+- **Objetivo y avance:** Tablero de 63 casillas. Todos parten desde la salida (posición 0) y avanzan por turnos lanzando 1 dado (1 a 6). Gana el primero en llegar exacto a la casilla 63 (**Jardín de la Oca**); si se pasa, rebota retrocediendo el excedente.
+- **Oca (5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59):** Salta a la siguiente Oca y vuelve a tirar. Desde la 59 salta a la 63 y gana.
+- **Puente (6 y 12):** Salta a la Posada (19) y pierde 1 turno.
+- **Posada (19):** Pierde 1 turno.
+- **Dados (26 y 53):** Avanza `número de casilla + valor del dado` posiciones (con rebote si se pasa de 63).
+- **Pozo (31):** Queda atrapado hasta que otro jugador pase por encima (desde `< 31` hacia `> 31`) o caiga en el 31 (tomando su lugar).
+- **Laberinto (42):** Retrocede a la casilla 30.
+- **Cárcel (56):** Pierde 2 turnos.
+- **Calavera (58):** Vuelve a la casilla 1.
+
+## 2. Mapa de paquetes
 
 | Paquete | Contenido | Responsabilidad |
 |---|---|---|
@@ -14,7 +26,7 @@ En la consola: se cargan jugadores (nombre y número de color), un ENTER vacío 
 
 
 
-### 2. Secuencia de un turno
+### 3. Secuencia de un turno
 
 ```mermaid
 sequenceDiagram
@@ -41,7 +53,7 @@ sequenceDiagram
 ```
 
 
-## 3. Dónde ocurre cada regla
+## 4. Dónde ocurre cada regla
 
 | Regla | Dónde está |
 |---|---|
@@ -63,7 +75,7 @@ sequenceDiagram
 
 No hay ningún `if` ni `switch` sobre el tipo de casilla en `JuegoOca`. El único `switch` está en `Tablero`, que solo **construye** las casillas.
 
-## 4. Decisiones de diseño
+## 5. Decisiones de diseño
 
 - **Polimorfismo por casilla.** `Casilla` define `aplicarEfecto`; cada subclase implementa su regla. Agregar una casilla nueva es crear una subclase y una línea en `Tablero`.
 - **`ContextoDeCasilla`.** Las casillas necesitan mover jugadores, penalizar o declarar un ganador, pero no deberían tener acceso a todo `JuegoOca`. Esta interfaz package-private les da solo esas operaciones, y la implementa una clase interna privada (`ContextoDeJuego`), así `JuegoOca` no expone esos métodos como públicos.
@@ -72,7 +84,7 @@ No hay ningún `if` ni `switch` sobre el tipo de casilla en `JuegoOca`. El únic
 - **`JuegoException` sin chequear.** El modelo valida y lanza; el controlador la atrapa y la muestra con `IVista.mostrarError`.
 - **`Dado` inyectable.** `JuegoOca(Dado)` permite probar con valores fijos. El constructor sin parámetros usa un dado aleatorio.
 
-## 5. Reglas implementadas
+## 6. Reglas implementadas
 
 1. **Posición 0 = salida.** Los jugadores empiezan fuera del tablero y la primera tirada los ubica en la casilla 1 a 6.
 2. **Dados (26 y 53):** avanza número de casilla + valor del dado posiciones desde esa casilla, aplicando rebote si se pasa de la 63.
