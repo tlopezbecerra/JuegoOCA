@@ -26,7 +26,7 @@ En la consola se cargan de 2 a 6 jugadores (nombre y número de color), un `ENTE
 
 
 
-### 3. Secuencia de un turno
+## 3. Secuencia de un turno
 
 ```mermaid
 sequenceDiagram
